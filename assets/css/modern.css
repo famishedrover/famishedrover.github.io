@@ -1,0 +1,765 @@
+/* ==========================================================================
+   Mudit Verma — Flat Editorial Researcher Stylesheet
+   Pure white canvas, zero cards, zero drop shadows, zero JavaScript
+   ========================================================================== */
+
+:root {
+  --bg: #FFFFFF;
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6B7280;
+  --accent: #1A56DB;
+  --accent-hover: #1341AD;
+  --honor-bg: #FEF3C7;
+  --honor-text: #92400E;
+  --border: #E5E7EB;
+  --border-subtle: #F3F4F6;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --max-width: 840px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  background-color: var(--bg);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   Header / Navigation (zero-JS responsive)
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  min-height: 58px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.nav-brand {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+.nav-brand:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Hero / About
+   ========================================================================== */
+
+.hero {
+  padding: 52px 0 42px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.profile-photo {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid var(--border);
+}
+
+.hero-content h1 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 2.45rem;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.hero-role {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.hero-role .muted {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0 0 20px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.hero-bio p {
+  margin: 0 0 13px;
+}
+
+.hero-bio p:last-child {
+  margin-bottom: 0;
+}
+
+.hero-bio strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.hero-bio .quiet {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+
+.section {
+  padding: 42px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section:last-of-type {
+  border-bottom: none;
+  padding-bottom: 64px;
+}
+
+.section-title {
+  margin: 0 0 24px;
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.subsection-title {
+  margin: 34px 0 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Experience (Unboxed)
+   ========================================================================== */
+
+.org-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.org-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.org-ring-deepmind {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.org-logo-deepmind {
+  height: 22px;
+  width: auto;
+}
+
+.date-text {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.role-block {
+  padding-left: 16px;
+  border-left: 2px solid var(--border);
+}
+
+.role-block.current {
+  border-left-color: var(--accent);
+}
+
+.role-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 3px;
+}
+
+.role-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.role-team {
+  margin: 0 0 9px;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.role-bullets {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.94rem;
+}
+
+.role-bullets li {
+  margin-bottom: 5px;
+}
+
+.role-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+/* Internships — Clean Flat List with Logos */
+.internship-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.internship-item {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 20px;
+  align-items: start;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.internship-item:first-child {
+  border-top: none;
+  padding-top: 4px;
+}
+
+.internship-logo-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.logo-apple {
+  width: 32px;
+  height: auto;
+}
+
+.logo-intel {
+  width: 58px;
+  height: auto;
+  margin-top: 4px;
+}
+
+.logo-samsung {
+  width: 68px;
+  height: auto;
+}
+
+.internship-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 4px;
+}
+
+.internship-role {
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.internship-company {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.internship-company::before {
+  content: " · ";
+  color: var(--text-muted);
+}
+
+.internship-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+}
+
+/* ==========================================================================
+   Research / Publications (All Visible, Cmd+F Friendly)
+   ========================================================================== */
+
+.pub-year-group {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.pub-year-group:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.pub-year-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+
+.pub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pub-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pub-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--text-primary);
+}
+
+.pub-authors {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.5;
+}
+
+.pub-authors .me {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.pub-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 2px;
+  font-size: 0.86rem;
+}
+
+.pub-venue {
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.badge-honor {
+  display: inline-block;
+  padding: 0 7px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-style: normal;
+  background: var(--honor-bg);
+  color: var(--honor-text);
+}
+
+.pub-note {
+  margin: 1px 0 0;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 3px;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.pub-links .dot {
+  color: #D1D5DB;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Education (Unboxed)
+   ========================================================================== */
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.edu-item {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.edu-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.edu-school {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.edu-degree {
+  margin: 0 0 5px;
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+}
+
+.edu-years {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.edu-meta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   Service & Awards (Unboxed 2-Column)
+   ========================================================================== */
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+
+.clean-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.clean-list li {
+  font-size: 0.91rem;
+  line-height: 1.55;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.clean-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.clean-list strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.year-muted {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.mentoring-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mentoring-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.92rem;
+}
+
+.mentoring-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.mentoring-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mentoring-affil {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Quiet Borderless Archive Disclosure */
+.archive-details {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.archive-details summary {
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  outline: none;
+}
+
+.archive-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.archive-details summary:hover {
+  color: var(--text-primary);
+}
+
+.archive-details summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.archive-details summary::before {
+  content: "▸";
+  font-size: 0.78rem;
+  transition: transform 0.15s ease;
+}
+
+.archive-details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.archive-details[open] summary {
+  margin-bottom: 14px;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 90px;
+  }
+
+  .container {
+    padding: 0 20px;
+  }
+
+  .nav-inner {
+    gap: 6px 12px;
+    min-height: auto;
+  }
+
+  .nav-links {
+    gap: 4px 14px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .hero {
+    padding: 32px 0 28px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .profile-photo {
+    width: 118px;
+    height: 118px;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-role a {
+    white-space: nowrap;
+  }
+
+  .social-row {
+    gap: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  .internship-item {
+    grid-template-columns: 52px 1fr;
+    gap: 14px;
+  }
+
+  .logo-intel {
+    width: 48px;
+  }
+
+  .logo-samsung {
+    width: 52px;
+  }
+
+  .internship-company {
+    display: block;
+    font-size: 0.88rem;
+    margin-top: 1px;
+  }
+
+  .internship-company::before {
+    content: none;
+  }
+
+  .pub-year-group {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .edu-grid,
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+}
